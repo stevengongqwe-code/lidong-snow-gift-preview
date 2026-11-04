@@ -1,3 +1,4 @@
+export type RecipientRoleId = 'friend' | 'family' | 'crush';
 export type GiftStyleId = 'stove' | 'globe' | 'fortune';
 
 export interface BlessingPayload {
@@ -5,77 +6,115 @@ export interface BlessingPayload {
   from: string;
   msg: string;
   gift: GiftStyleId;
+  role?: RecipientRoleId;
 }
 
 export interface PresetBlessing {
   id: string;
+  role: RecipientRoleId;
+  roleLabel: string;
+  roleDesc: string;
   label: string;
-  tag: string;
   text: string;
   gift: GiftStyleId;
 }
 
+export const ROLE_OPTIONS: Array<{
+  id: RecipientRoleId;
+  title: string;
+  subtitle: string;
+  defaultToPlaceholder: string;
+}> = [
+  {
+    id: 'friend',
+    title: '送给朋友',
+    subtitle: '自然、有趣、温暖',
+    defaultToPlaceholder: '例如：阿宁 / 老陈 / 小林',
+  },
+  {
+    id: 'family',
+    title: '送给家人',
+    subtitle: '关心身体、提醒保暖',
+    defaultToPlaceholder: '例如：爸妈 / 外婆 / 姐姐',
+  },
+  {
+    id: 'crush',
+    title: '送给喜欢的人',
+    subtitle: '含蓄、真诚、不油腻',
+    defaultToPlaceholder: '例如：林知夏 / 那个名字',
+  },
+];
+
 export const PRESET_BLESSINGS: PresetBlessing[] = [
   {
-    id: 'first',
-    label: '零点第一份',
-    tag: '最受欢迎',
-    text: '立冬这天，我第一个想到的人是你。愿这漫天微光替我拥抱你，整个冬天都有人偏爱，有人惦记。',
+    id: 'friend-tea',
+    role: 'friend',
+    roleLabel: '送给朋友',
+    roleDesc: '自然、有趣、温暖',
+    label: '温茶叙旧',
+    text: '秋风收起行囊，立冬准时登场。给远方的老友捎去一盏温茶，愿你这个冬天：衣裳常暖，碗中有热汤，日子有趣也有光。',
     gift: 'stove',
   },
   {
-    id: 'warm',
-    label: '冬日偏爱',
-    tag: '温柔治愈',
-    text: '天气冷了，连风都在提醒你要添衣。我把今年入冬的第一份温暖留给你，愿你三冬暖，春不寒，岁岁常欢愉。',
-    gift: 'globe',
-  },
-  {
-    id: 'friend',
-    label: '老友惦记',
-    tag: '挚友专属',
-    text: '一年不知不觉走到立冬。哪怕平时各自忙碌，重要的日子里依然第一个想到你。愿你冬日顺遂，万事胜意。',
+    id: 'friend-joy',
+    role: 'friend',
+    roleLabel: '送给朋友',
+    roleDesc: '自然、有趣、温暖',
+    label: '吃饺子啦',
+    text: '今日立冬，宜吃热腾腾的饺子，宜把秋天的烦恼统统翻篇。愿你冬日睡眠充足，钱包鼓鼓，万事顺遂，立冬安康！',
     gift: 'fortune',
   },
   {
-    id: 'wish',
-    label: '平安喜乐',
-    tag: '万事胜意',
-    text: '把所有的疲惫都留在深秋，把最好的运气带进初冬。愿你所得皆所期，所行化坦途，立冬快乐，平安喜乐。',
+    id: 'family-warm',
+    role: 'family',
+    roleLabel: '送给家人',
+    roleDesc: '关心身体、提醒保暖',
+    label: '添衣安康',
+    text: '今日立冬，天气转寒。出门记得添件厚衣，早晚多喝热汤。愿新冬三餐温暖，身体康健，岁暮天寒里平平安安。',
+    gift: 'stove',
+  },
+  {
+    id: 'family-peace',
+    role: 'family',
+    roleLabel: '送给家人',
+    roleDesc: '关心身体、提醒保暖',
+    label: '家人顺遂',
+    text: '一叶知秋去，一霜迎冬来。最牵挂的始终是家人的冷暖，愿这个冬天屋内常暖，笑语常在，四季平安顺遂。',
+    gift: 'fortune',
+  },
+  {
+    id: 'crush-sincere',
+    role: 'crush',
+    roleLabel: '送给喜欢的人',
+    roleDesc: '含蓄、真诚、不油腻',
+    label: '初冬想起你',
+    text: '初冬的第一场霜落下时，刚好想起你。窗外风冷，愿你身边常有暖意；若有机会，这个冬天想约你一起喝杯热茶。',
+    gift: 'globe',
+  },
+  {
+    id: 'crush-gentle',
+    role: 'crush',
+    roleLabel: '送给喜欢的人',
+    roleDesc: '含蓄、真诚、不油腻',
+    label: '顺问冬安',
+    text: '秋将尽，冬又来。不善言辞，便借立冬捎去一句问候：愿你眉目舒展，冬日不冷，走过的每一步都有温暖相伴。',
     gift: 'stove',
   },
 ];
 
-export const FLOATING_WISH_PHRASES: string[] = [
-  '第一个想到你',
-  '愿你快乐',
-  '冬天也要温暖',
-  '平安喜乐',
-  '万事胜意',
-  '三冬暖 春不寒',
-  '岁岁常欢愉',
-  '有人偏爱',
-  '有人惦记',
-  '眉目舒展',
+export const SEASONAL_AMBIENT_WORDS: string[] = [
+  '霜落初冬',
+  '人间有暖',
+  '秋将尽 冬又来',
+  '一盏热茶',
+  '冬夜暖灯',
+  '天寒添衣',
+  '立冬安康',
+  '三餐温暖',
+  '岁暮常安',
+  '万物始藏',
   '顺问冬安',
-  '衣襟常暖',
-  '所得皆所期',
-  '好梦常伴',
-  '立冬快乐',
-  '星河长明',
-];
-
-export const MICRO_HEART_WORDS: string[] = [
-  '念你',
-  '冬安',
-  '温暖',
-  '偏爱',
-  '欢喜',
-  '顺遂',
-  '平安',
-  '喜乐',
-  '胜意',
-  '常安',
+  '平安顺遂',
 ];
 
 const MAX_NAME_LEN = 20;
@@ -85,7 +124,7 @@ const MAX_MSG_LEN = 140;
  * Strictly sanitize user text input:
  * - Strip control chars, zero-width spoofing chars, HTML brackets, backticks
  * - Remove dangerous URI schemes
- * - Collapse excessive newlines/spaces and cap character count (using Array.from for safe surrogate/Emoji handling)
+ * - Collapse excessive newlines/spaces and cap character count (Emoji-safe via Array.from)
  */
 export function sanitizeText(raw: string | null | undefined, maxLength: number): string {
   if (!raw || typeof raw !== 'string') return '';
@@ -110,6 +149,13 @@ export function validateGiftStyle(raw: string | null | undefined): GiftStyleId {
   return 'stove';
 }
 
+export function validateRole(raw: string | null | undefined): RecipientRoleId {
+  if (raw === 'friend' || raw === 'family' || raw === 'crush') {
+    return raw;
+  }
+  return 'friend';
+}
+
 /**
  * Parse and validate URL query parameters safely.
  * Preserves full compatibility with existing share links (?view=card&to=...&from=...&msg=...&gift=...).
@@ -121,13 +167,16 @@ export function parseShareParams(searchStr: string): BlessingPayload | null {
       params.has('to') || params.has('msg') || params.get('view') === 'card';
     if (!hasRecipientView) return null;
 
-    const to = sanitizeText(params.get('to'), MAX_NAME_LEN) || '重要的人';
-    const from = sanitizeText(params.get('from'), MAX_NAME_LEN) || '惦记你的人';
-    const msg =
-      sanitizeText(params.get('msg'), MAX_MSG_LEN) || PRESET_BLESSINGS[0].text;
+    const role = validateRole(params.get('role'));
+    const defaultPreset =
+      PRESET_BLESSINGS.find((p) => p.role === role) || PRESET_BLESSINGS[0];
+
+    const to = sanitizeText(params.get('to'), MAX_NAME_LEN) || '远方的朋友';
+    const from = sanitizeText(params.get('from'), MAX_NAME_LEN) || '惦记你的朋友';
+    const msg = sanitizeText(params.get('msg'), MAX_MSG_LEN) || defaultPreset.text;
     const gift = validateGiftStyle(params.get('gift') || params.get('tpl'));
 
-    return { to, from, msg, gift };
+    return { to, from, msg, gift, role };
   } catch {
     return null;
   }
@@ -137,8 +186,9 @@ export function parseShareParams(searchStr: string): BlessingPayload | null {
  * Build a safe share URL from a BlessingPayload.
  */
 export function buildShareUrl(payload: BlessingPayload, baseHref?: string): string {
-  const cleanTo = sanitizeText(payload.to, MAX_NAME_LEN) || '重要的人';
-  const cleanFrom = sanitizeText(payload.from, MAX_NAME_LEN) || '惦记你的人';
+  const cleanRole = validateRole(payload.role);
+  const cleanTo = sanitizeText(payload.to, MAX_NAME_LEN) || '远方的朋友';
+  const cleanFrom = sanitizeText(payload.from, MAX_NAME_LEN) || '惦记你的朋友';
   const cleanMsg = sanitizeText(payload.msg, MAX_MSG_LEN) || PRESET_BLESSINGS[0].text;
   const cleanGift = validateGiftStyle(payload.gift);
 
@@ -150,6 +200,7 @@ export function buildShareUrl(payload: BlessingPayload, baseHref?: string): stri
   url.searchParams.set('from', cleanFrom);
   url.searchParams.set('msg', cleanMsg);
   url.searchParams.set('gift', cleanGift);
+  url.searchParams.set('role', cleanRole);
   return url.toString();
 }
 
