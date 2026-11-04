@@ -16,6 +16,9 @@ import { musicBox } from './utils/musicBox';
 export const App: React.FC = () => {
   // Determine initial mode from URL query parameters
   const initialSharedPayload = useMemo(() => parseShareParams(window.location.search), []);
+  const initialSearchParams = useMemo(() => new URLSearchParams(window.location.search), []);
+  const initialStage = initialSearchParams.get('stage');
+  const isDemoCreated = initialSearchParams.get('demo') === 'created';
 
   const [mode, setMode] = useState<'creator' | 'recipient'>(
     initialSharedPayload ? 'recipient' : 'creator'
@@ -32,19 +35,34 @@ export const App: React.FC = () => {
   );
 
   // Creator form state
-  const [toInput, setToInput] = useState<string>('');
-  const [fromInput, setFromInput] = useState<string>('');
+  const [toInput, setToInput] = useState<string>(isDemoCreated ? '林知夏' : '');
+  const [fromInput, setFromInput] = useState<string>(isDemoCreated ? '沈秋白' : '');
   const [msgInput, setMsgInput] = useState<string>(PRESET_BLESSINGS[0].text);
   const [giftInput, setGiftInput] = useState<GiftStyleId>('stove');
-  const [generatedUrl, setGeneratedUrl] = useState<string>('');
+  const [generatedUrl, setGeneratedUrl] = useState<string>(() =>
+    isDemoCreated
+      ? buildShareUrl({
+          to: '林知夏',
+          from: '沈秋白',
+          msg: PRESET_BLESSINGS[0].text,
+          gift: 'stove',
+        })
+      : ''
+  );
   const [copyToast, setCopyToast] = useState<string>('');
   const [formError, setFormError] = useState<string>('');
 
   // Recipient interactive state
-  const [typedLength, setTypedLength] = useState<number>(0);
+  const [typedLength, setTypedLength] = useState<number>(() =>
+    initialStage === 'full' || initialStage === 'surprise'
+      ? (initialSharedPayload?.msg || PRESET_BLESSINGS[0].text).length
+      : 0
+  );
   const [isOpeningGift, setIsOpeningGift] = useState<boolean>(false);
-  const [isSurpriseRevealed, setIsSurpriseRevealed] = useState<boolean>(false);
-  const [burstSignal, setBurstSignal] = useState<number>(0);
+  const [isSurpriseRevealed, setIsSurpriseRevealed] = useState<boolean>(
+    initialStage === 'surprise'
+  );
+  const [burstSignal, setBurstSignal] = useState<number>(initialStage === 'surprise' ? 1 : 0);
 
   // Music box state (manual control, no forced autoplay)
   const [isMusicPlaying, setIsMusicPlaying] = useState<boolean>(false);

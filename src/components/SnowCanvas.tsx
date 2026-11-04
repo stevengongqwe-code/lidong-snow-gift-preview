@@ -43,11 +43,8 @@ export const SnowCanvas: React.FC<SnowCanvasProps> = ({ burstSignal, warmMode })
   // Trigger celebratory warm snow-blossom burst on surprise open
   useEffect(() => {
     if (burstSignal === 0) return;
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = canvas.width / dpr;
-    const h = canvas.height / dpr;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
     const cx = w * 0.5;
     const cy = h * 0.52;
 
