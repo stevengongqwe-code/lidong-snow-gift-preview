@@ -1,22 +1,55 @@
-# 给你一场雪 · 2026 丙午年立冬互动祝福 H5
+# 第一个想到你 · 立冬互动粒子祝福 H5
 
-一款专为 **2026 年 11 月 7 日立冬** 打造的手机优先、适合微信分享的互动雪景祝福 H5 网站。
+一款面向移动端与微信分享体验的互动祝福 Web 应用（基于 **React 18 / TypeScript / Vite 5 / Canvas 2D / Web Audio API**），支持纯静态部署，无需后端存储。
+
+- **在线预览**：https://stevengongqwe-code.github.io/lidong-snow-gift-preview/
 
 ## 核心特性
 
-1. **双模式无缝闭环（制作端 + 收件端）**
-   - **制作页**：输入收件人昵称、署名、祝福语（支持 4 款东方节气诗意模板一键填入）并选择第二重惊喜信物，实时生成独立分享链接并支持一键复制。
-   - **收件页**：打开分享链接即进入全屏「琉璃冬夜 · 暖灯初雪」雪景，逐字浮现专属祝福与落款。
-2. **第二段交互惊喜动画**
-   - 点击信件下方的「火漆信封」，触发 Canvas 暖金雪花粒子绽放 + 八音盒清脆风铃琶音 + 展开立冬限定信物（红泥围炉暖茶礼 / 琉璃雪球许愿礼 / 立冬御守上上签）。
-3. **手动控制的原生 Web Audio 八音盒**
-   - 顶部提供手动播放/暂停的「初雪八音盒」按钮，基于浏览器原生 `AudioContext` 实时合成温润八音盒旋律，零外部音频体积开销，不依赖自动播放策略，完美兼容 iOS Safari、Android 与微信内置浏览器。
-4. **安全输入渲染与参数校验**
-   - 严格过滤控制字符、HTML 尖括号与危险协议前缀，限制昵称与正文长度，全部通过 React 安全文本节点渲染，杜绝反射型 XSS 风险。
+1. **双模式闭环（制作端 + 15 秒叙事收件端）**
+   - **制作页（Creator Studio）**：输入收件人昵称、署名与祝福语（支持 4 款模板一键填入），实时预览效果，生成仅编码于 URL 参数中的独立分享链接并支持一键复制或系统分享（附带微信内置浏览器手动复制引导）。
+   - **收件页（15 秒粒子叙事）**：打开分享链接后由 `ViralStageCanvas` 驱动 4 段叙事动画（打字机开场 → 300+ 粒子按黄金角螺旋与弧长均匀采样收敛为双光刷爱心 → 高潮脉冲扩散与飘浮字海 → 专属祝福落款卡片），支持跳过、重播及 `prefers-reduced-motion` 无障碍适配。
+2. **纯原生 Web Audio 八音盒（`src/utils/musicBox.ts`）**
+   - 顶部提供手动开启/关闭的「初雪八音盒」按钮，通过浏览器原生 `AudioContext` 实时合成旋律与和声，零外部音频资源体积，兼容 iOS Safari 与微信内置浏览器。
+3. **分享参数安全校验与 XSS 防护（`src/utils/shareParams.ts`）**
+   - 严格过滤控制字符、零宽/双向控制字符、HTML 尖括号、反引号及 `javascript:` / `data:` / `vbscript:` 协议前缀；采用 `Array.from` 按 Unicode 码点截断长度以防 Emoji 代理对被截断；全部内容通过 React 文本节点安全渲染，且不上传服务器。
 
-## 本地启动
+## 技术栈与目录结构
+
+- **技术栈**：React 18、TypeScript 5.6、Vite 5、Canvas 2D、Web Audio API、Node.js 原生测试
+
+```text
+├── index.html                        # 页面入口与移动端 viewport/OG 元数据
+├── src/
+│   ├── App.tsx                       # 制作端/收件端状态机、15 秒时间轴与分享交互
+│   ├── components/
+│   │   ├── ViralStageCanvas.tsx      # 15 秒粒子爱心与梦幻字海 Canvas 2D 引擎
+│   │   ├── SnowCanvas.tsx            # 飘雪与粒子层组件
+│   │   └── GiftArtwork.tsx           # 礼盒/信封 SVG 插画组件
+│   └── utils/
+│       ├── shareParams.ts            # URL 参数编解码与安全过滤
+│       └── musicBox.ts               # Web Audio API 合成八音盒
+├── tests/run_tests.mjs               # shareParams 安全性、Emoji 边界与 URL 往返测试
+└── .github/workflows/ci.yml          # GitHub Actions CI（typecheck / test / build）
+```
+
+## 本地开发与验证
+
+需要 **Node.js 22+**（运行内置 TypeScript strip-types 测试）：
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
+
+执行类型检查、单元测试与生产构建：
+
+```bash
+npm run typecheck
+npm test
+npm run build
+```
+
+## License
+
+[MIT License](LICENSE)

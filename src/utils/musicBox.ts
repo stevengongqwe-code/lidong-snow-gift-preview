@@ -36,6 +36,7 @@ class WinterMusicBox {
   private ctx: AudioContext | null = null;
   private isPlaying = false;
   private timerId: number | null = null;
+  private chimeTimers: number[] = [];
   private stepIndex = 0;
 
   private ensureContext(): AudioContext | null {
@@ -45,7 +46,11 @@ class WinterMusicBox {
         window.AudioContext ||
         (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (AudioCtx) {
-        this.ctx = new AudioCtx();
+        try {
+          this.ctx = new AudioCtx();
+        } catch {
+          return null;
+        }
       }
     }
     if (this.ctx && this.ctx.state === 'suspended') {
@@ -114,6 +119,10 @@ class WinterMusicBox {
       clearTimeout(this.timerId);
       this.timerId = null;
     }
+    for (const id of this.chimeTimers) {
+      clearTimeout(id);
+    }
+    this.chimeTimers = [];
   }
 
   public toggle(): boolean {
@@ -135,11 +144,16 @@ class WinterMusicBox {
   public playSurpriseChime(): void {
     const ctx = this.ensureContext();
     if (!ctx) return;
+    for (const id of this.chimeTimers) {
+      clearTimeout(id);
+    }
+    this.chimeTimers = [];
     const chimeFreqs = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
     chimeFreqs.forEach((f, idx) => {
-      window.setTimeout(() => {
+      const id = window.setTimeout(() => {
         this.playBellNote(f, 0.9, 0.065);
       }, idx * 75);
+      this.chimeTimers.push(id);
     });
   }
 }
