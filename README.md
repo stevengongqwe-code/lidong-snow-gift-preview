@@ -50,6 +50,6 @@ npm test
 npm run build
 ```
 
-## License
+## 版权声明
 
-[MIT License](LICENSE)
+本项目代码、视觉设计与原创插画保留所有权利（All Rights Reserved），仅供在线预览与个人浏览，未经授权不得商用或二次分发。
